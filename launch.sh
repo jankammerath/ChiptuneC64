@@ -94,7 +94,7 @@ fi
 
 if EMU="$(find_vice_emulator)"; then
   echo "Launching $PRG_FILE in $EMU..."
-  exec "$EMU" -pal -autostart "$PRG_FILE" "${EXTRA_ARGS[@]}"
+  exec "$EMU" -pal -autostart "$PRG_FILE" ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"}
 fi
 
 # Fallback to macOS GUI C64 emulators if installed
